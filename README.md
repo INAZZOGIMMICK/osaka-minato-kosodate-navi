@@ -1,7 +1,7 @@
 # 港区子育てナビ（非公式・静的版）
 
 大阪市港区の妊娠・子育て支援を、「困りごと」から探せる非公式のスマホ向けWebアプリです。
-GitHub Pagesで公開できる、1ファイル完結の静的サイト版です（外部依存・外部画像なし）。
+GitHub Pagesで公開できる静的サイト版です（外部依存なし。トップのイラスト3点は `assets/` 内の生成イラストです）。
 
 ## 目的
 
@@ -36,13 +36,14 @@ GitHub Pagesで公開できる、1ファイル完結の静的サイト版です�
 ## ファイル構成
 
 - `index.html` — ページ本体（CSS/JSインライン、施設60件をJSONとして埋め込み）
+- `assets/hero-ferris.webp` / `assets/hero-baby.webp` / `assets/hero-park.webp` — トップのコラージュ用生成イラスト（天保山大観覧車・親子・クジラ滑り台の公園）
 - `README.md` — このファイル
 - `.nojekyll` — GitHub Pages用（Jekyll処理を無効化）
 
 ## GitHub Pagesで公開する手順
 
 1. GitHubにリポジトリを作成する（公開範囲はPublic）
-2. `index.html`、`README.md`、`.nojekyll` をリポジトリのルートにアップロード（またはpush）する
+2. `index.html`、`README.md`、`.nojekyll`、`assets/` フォルダをリポジトリのルートにアップロード（またはpush）する
 3. リポジトリの Settings → Pages で、Build and deployment の Source を「Deploy from a branch」、Branch を「main」/「/(root)」にして Save する
 4. 数十秒待って、表示される公開URL（`https://<ユーザー名>.github.io/<リポジトリ名>/`）を開いて確認する
 
