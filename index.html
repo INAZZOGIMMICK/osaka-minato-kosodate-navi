@@ -74,11 +74,11 @@ h2 .hl{background:linear-gradient(transparent 60%,rgba(255,255,255,.85) 60%)}
 .meta{font-size:.93rem;margin:.25rem 0}
 .meta b{display:inline-block;min-width:3.2em}
 .telbig{display:inline-block;margin-top:.5rem;background:#263238;color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:.55rem 1.2rem}
-.emergency{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-.emergency .card{margin:0;text-align:center}
-.emergency .num{font-size:2rem;font-weight:900;line-height:1.1}
-.emergency a{display:inline-block;margin-top:.4rem;background:#c62828;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:.45rem 1rem}
-@media(max-width:560px){.emergency{grid-template-columns:1fr}}
+.emergency{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.emergency .card{margin:0;text-align:center;padding:.7rem .55rem;min-width:0}
+.emergency .num{font-size:1.55rem;font-weight:900;line-height:1.1}
+.emergency .em-label{font-size:.82rem;line-height:1.45;overflow-wrap:anywhere}
+.emergency a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.45rem;background:#c62828;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:.45rem .85rem}
 .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin:.4rem 0 1rem}
 .chip{background:#fff;border:2px solid #263238;border-radius:999px;padding:.42rem .95rem;font-weight:700;box-shadow:2px 2px 0 rgba(38,50,56,.35)}
 .chip[aria-pressed="true"]{background:#263238;color:#fff}
@@ -102,18 +102,27 @@ input[type="search"]{width:100%;max-width:30rem;padding:.65rem 1rem;border:2px s
 .map-popup-name{font-weight:900}
 .map-popup-card{margin-top:.45rem;background:#263238;color:#fff;border:0;border-radius:999px;padding:.35rem .9rem;font-weight:800;cursor:pointer}
 #selectedInfo{min-height:1.6em;font-weight:700}
-.spot{border-left:10px solid #90a4ae}
+.spot{border-left:10px solid #90a4ae;padding:0;margin-bottom:.55rem;overflow:hidden}
 .spot.selected{outline:3px solid #f9a825}
+.spot-head{margin:0;font-size:1.02rem;line-height:1.45}
+.spot-toggle{display:flex;align-items:center;justify-content:space-between;gap:.7rem;width:100%;min-height:52px;background:none;border:0;text-align:left;font-weight:800;color:inherit;padding:.8rem 1rem}
+.spot-toggle .chev{flex:none;font-size:.95rem;transition:transform .3s ease}
+.spot-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .badges{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}
 .badge{font-size:.8rem;font-weight:800;border-radius:999px;padding:.08rem .65rem;background:#eceff1;border:1.5px solid #263238}
 .badge.cat{background:#fff59d}
-.fav{float:right;background:none;border:0;font-size:1.55rem;line-height:1;color:#b0bec5;padding:.1rem .3rem}
-.fav.on{color:#f9a825}
-.detail{display:none;border-top:2px dashed #b0bec5;margin-top:.7rem;padding-top:.7rem}
-.detail.open{display:block}
+.fav-row{display:flex;justify-content:flex-end;margin-bottom:.3rem}
+.fav{display:inline-flex;align-items:center;gap:.35rem;background:#fff;border:2px solid #263238;border-radius:999px;font-size:.88rem;font-weight:800;line-height:1.2;color:#607d8b;padding:.45rem .85rem;min-height:44px}
+.fav .star{font-size:1.25rem;line-height:1;color:#b0bec5}
+.fav.on{color:#263238;background:#fff9c4}
+.fav.on .star{color:#f9a825}
+.detail{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s ease,visibility .32s}
+.detail.open{grid-template-rows:1fr;visibility:visible}
+.detail-inner{overflow:hidden;min-height:0;padding:0 1rem}
+.detail.open .detail-inner{padding-bottom:1rem}
+.detail-inner .detail-body{border-top:2px dashed #b0bec5;padding-top:.7rem}
 .detail .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}
-.detail .links a{text-decoration:none;font-weight:800;border:2px solid #263238;border-radius:999px;padding:.4rem 1rem;background:#e0f2f1;color:#263238}
-.detailBtn{background:#263238;color:#fff;border:0;border-radius:999px;padding:.45rem 1.15rem;font-weight:800;margin-top:.55rem}
+.detail .links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:800;border:2px solid #263238;border-radius:999px;padding:.4rem 1rem;background:#e0f2f1;color:#263238}
 footer{padding:1.6rem 1.1rem 2.6rem;font-size:.9rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
@@ -166,12 +175,12 @@ footer{padding:1.6rem 1.1rem 2.6rem;font-size:.9rem}
   <div class="emergency">
     <article class="card">
       <div class="num">#8000</div>
-      <div data-i18n="em8000"></div>
+      <div class="em-label" data-i18n="em8000"></div>
       <a href="tel:%238000" data-i18n="callNow"></a>
     </article>
     <article class="card">
       <div class="num">189</div>
-      <div data-i18n="em189"></div>
+      <div class="em-label" data-i18n="em189"></div>
       <a href="tel:189" data-i18n="callNow"></a>
     </article>
   </div>
@@ -267,7 +276,7 @@ area:{
  "朝潮橋・八幡屋":{ja:"朝潮橋・八幡屋",easy:"<ruby>朝潮橋<rt>あさしおばし</rt></ruby>・<ruby>八幡屋<rt>やはたや</rt></ruby>",en:"Asashiobashi / Yahataya",zh:"朝潮桥・八幡屋",ko:"아사시오바시・야하타야"},
  "築港・天保山":{ja:"築港・天保山",easy:"<ruby>築港<rt>ちっこう</rt></ruby>・<ruby>天保山<rt>てんぽうざん</rt></ruby>",en:"Chikko / Tempozan",zh:"筑港・天保山",ko:"칙코・덴포잔"}}
 };
-const state={lang:localStorage.getItem("kosodate-lang")||"ja",concern:null,age:null,cat:null,area:null,near:null,selected:null,
+const state={lang:localStorage.getItem("kosodate-lang")||"ja",concern:null,age:null,cat:null,area:null,near:null,selected:null,openId:null,
  favs:new Set(JSON.parse(localStorage.getItem("kosodate-favorites")||"[]"))};
 if(!I18N[state.lang])state.lang="ja";
 const $=id=>document.getElementById(id);
@@ -341,7 +350,7 @@ function initMap(){
   });
   leafletMap.getContainer().addEventListener("click",e=>{
    const btn=e.target.closest("[data-map-card]");
-   if(btn){const el=$("spot-"+btn.dataset.mapCard);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});}
+   if(btn)selectSpot(Number(btn.dataset.mapCard),true);
   });
   leafletMap.fitBounds(L.latLngBounds(SPOTS.map(s=>[s.lat,s.lng])),{padding:[28,28]});
   if(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches){
@@ -377,10 +386,10 @@ function renderMap(list){
  });
 }
 function selectSpot(id,scroll){
- state.selected=id;
+ state.selected=id;state.openId=id;
  const s=SPOTS.find(x=>x.id===id);
  $("selectedInfo").textContent=s?s.name+"（"+s.address+"）":"";
- render();
+ render({keepOpen:true});
  if(scroll){const el=$("spot-"+id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});}
 }
 function renderList(list){
@@ -392,28 +401,29 @@ function renderList(list){
   card.className="card spot"+(state.selected===s.id?" selected":"");card.id="spot-"+s.id;
   const fav=state.favs.has(s.id);
   const tel=s.phone?'<a href="tel:'+esc(s.phone.replace(/[^0-9+#]/g,""))+'">'+esc(s.phone)+"</a>":"";
+  const open=state.openId===s.id;
   card.innerHTML=
-   '<button class="fav'+(fav?" on":"")+'" data-fav="'+s.id+'" aria-label="'+esc(fav?t("favRemove"):t("favAdd"))+'">'+(fav?"★":"☆")+"</button>"+
-   "<h3>"+esc(s.name)+"</h3>"+
-   '<div class="badges"><span class="badge cat">'+lab("cat",s.category)+'</span><span class="badge">'+lab("area",s.area)+"</span>"+
-   (s._d!==undefined?'<span class="badge">'+t("distKm").replace("{d}",s._d.toFixed(1))+"</span>":"")+"</div>"+
-   '<p class="meta"><b>'+t("addressLabel")+"</b>"+esc(s.address)+"</p>"+
-   (s.phone?'<p class="meta"><b>TEL</b>'+tel+"</p>":"")+
-   (s.hoursText?'<p class="meta"><b>'+t("hoursLabel")+"</b>"+esc(s.hoursText)+"</p>":"")+
-   (s.feeText?'<p class="meta"><b>'+t("feeLabel")+"</b>"+esc(s.feeText)+"</p>":"")+
-   '<button class="detailBtn" data-detail="'+s.id+'">'+t("detailBtn")+"</button>"+
-   '<div class="detail" id="detail-'+s.id+'">'+
+   '<h3 class="spot-head"><button type="button" class="spot-toggle" data-accordion="'+s.id+'" aria-expanded="'+(open?"true":"false")+'" aria-controls="detail-'+s.id+'"><span>'+esc(s.name)+'</span><span class="chev" aria-hidden="true">▾</span></button></h3>'+
+   '<div class="detail'+(open?" open":"")+'" id="detail-'+s.id+'" role="region" aria-label="'+esc(s.name)+'"><div class="detail-inner"><div class="detail-body">'+
+    '<div class="fav-row"><button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+s.id+'" aria-pressed="'+(fav?"true":"false")+'" aria-label="'+esc((fav?t("favRemove"):t("favAdd")).replace(/<[^>]+>/g,""))+'"><span class="star" aria-hidden="true">'+(fav?"★":"☆")+'</span><span>'+(fav?t("favRemove"):t("favAdd"))+"</span></button></div>"+
+    '<div class="badges"><span class="badge cat">'+lab("cat",s.category)+'</span><span class="badge">'+lab("area",s.area)+"</span>"+
+    (s._d!==undefined?'<span class="badge">'+t("distKm").replace("{d}",s._d.toFixed(1))+"</span>":"")+"</div>"+
+    '<p class="meta"><b>'+t("addressLabel")+"</b>"+esc(s.address)+"</p>"+
+    (s.phone?'<p class="meta"><b>TEL</b>'+tel+"</p>":"")+
+    (s.hoursText?'<p class="meta"><b>'+t("hoursLabel")+"</b>"+esc(s.hoursText)+"</p>":"")+
+    (s.feeText?'<p class="meta"><b>'+t("feeLabel")+"</b>"+esc(s.feeText)+"</p>":"")+
     (s.description?"<p>"+esc(s.description)+"</p>":"")+
     (s.note?"<p>"+esc(s.note)+"</p>":"")+
     (s.closedText?'<p class="meta"><b>'+t("closedLabel")+"</b>"+esc(s.closedText)+"</p>":"")+
     (s.sourceUrl?'<p class="meta"><b>'+t("sourceLabel")+'</b><a href="'+esc(s.sourceUrl)+'" target="_blank" rel="noopener">'+esc(s.sourceLabel||s.sourceUrl)+"</a></p>":"")+
     '<div class="links">'+(s.phone?'<a href="tel:'+esc(s.phone.replace(/[^0-9+#]/g,""))+'">TEL '+esc(s.phone)+"</a>":"")+
     '<a href="https://www.google.com/maps/dir/?api=1&destination='+s.lat+","+s.lng+'" target="_blank" rel="noopener">'+t("routeBtn")+"</a></div>"+
-   "</div>";
+   "</div></div></div>";
   box.appendChild(card);
  });
 }
-function render(){
+function render(opts){
+ if(!opts||!opts.keepOpen)state.openId=null;
  buildChips($("concernChips"),"concern","concern");
  buildChips($("ageChips"),"age","age");
  buildChips($("catChips"),"cat","cat");
@@ -434,7 +444,7 @@ function applyLang(){
   b.onclick=()=>{state.lang=l.code;localStorage.setItem("kosodate-lang",l.code);menu.classList.remove("open");$("langBtn").setAttribute("aria-expanded","false");applyLang();};
   menu.appendChild(b);
  });
- render();
+ render({keepOpen:true});
 }
 $("langBtn").onclick=e=>{e.stopPropagation();const m=$("langMenu");m.classList.toggle("open");$("langBtn").setAttribute("aria-expanded",m.classList.contains("open")?"true":"false");};
 document.addEventListener("click",e=>{if(!$("langMenu").contains(e.target)){$("langMenu").classList.remove("open");$("langBtn").setAttribute("aria-expanded","false");}});
@@ -449,12 +459,23 @@ $("nearBtn").onclick=()=>{
   {timeout:10000});
 };
 $("list").addEventListener("click",e=>{
- const favBtn=e.target.closest("[data-fav]"),detBtn=e.target.closest("[data-detail]");
+ const favBtn=e.target.closest("[data-fav]"),accBtn=e.target.closest("[data-accordion]");
  if(favBtn){const id=Number(favBtn.dataset.fav);
   state.favs.has(id)?state.favs.delete(id):state.favs.add(id);
-  localStorage.setItem("kosodate-favorites",JSON.stringify([...state.favs]));render();return;}
- if(detBtn){const id=Number(detBtn.dataset.detail),d=$("detail-"+id);
-  const open=d.classList.toggle("open");detBtn.innerHTML=open?t("closeBtn"):t("detailBtn");
+  localStorage.setItem("kosodate-favorites",JSON.stringify([...state.favs]));
+  if($("favOnly").checked){render({keepOpen:true});return;}
+  const fav=state.favs.has(id);
+  favBtn.classList.toggle("on",fav);
+  favBtn.setAttribute("aria-pressed",fav?"true":"false");
+  favBtn.setAttribute("aria-label",(fav?t("favRemove"):t("favAdd")).replace(/<[^>]+>/g,""));
+  favBtn.innerHTML='<span class="star" aria-hidden="true">'+(fav?"★":"☆")+"</span><span>"+(fav?t("favRemove"):t("favAdd"))+"</span>";
+  return;}
+ if(accBtn){const id=Number(accBtn.dataset.accordion),d=$("detail-"+id);
+  const willOpen=state.openId!==id;
+  document.querySelectorAll("[data-accordion]").forEach(b=>b.setAttribute("aria-expanded","false"));
+  document.querySelectorAll(".detail.open").forEach(x=>x.classList.remove("open"));
+  state.openId=willOpen?id:null;
+  if(willOpen){accBtn.setAttribute("aria-expanded","true");d.classList.add("open");}
   state.selected=id;renderMap(filtered());
   document.querySelectorAll(".spot").forEach(c=>c.classList.toggle("selected",c.id==="spot-"+id));}
 });
